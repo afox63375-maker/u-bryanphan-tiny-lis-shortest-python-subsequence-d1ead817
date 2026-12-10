@@ -1,10 +1,9 @@
-import os
+from glob import*
 from bisect import*
-f=next(x for x in os.listdir('/input')if'.in'==x[-3:])
+f=glob('/input/*.in')[0][7:]
 g=map(int,open('/input/'+f).read().split())
-s=''
+o=open('/output/'+f[:-2]+'out','w')
 for _ in[0]*next(g):
  a=[]
  for _ in[0]*next(g):x=next(g);j=bisect_left(a,x);a[j:j+1]=[x]
- s+=str(len(a))+'\n'
-open('/output/'+f[:-2]+'out','w').write(s)
+ o.write(f'{len(a)}\n')
